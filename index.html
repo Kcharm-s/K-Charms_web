@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-CHARMS PRO</title>
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+color:white;
+background:linear-gradient(-45deg,#000,#3e2723,#111,#2c1b18);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+overflow-x:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* NAV */
+.nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:10px;
+padding:10px;
+background:#000000aa;
+backdrop-filter:blur(10px);
+z-index:10;
+}
+
+.nav button{
+background:none;
+border:none;
+color:white;
+font-weight:bold;
+}
+
+/* SCORE */
+.score{
+position:fixed;
+top:10px;
+right:10px;
+background:#000000aa;
+padding:10px;
+border-radius:10px;
+}
+
+/* SECTION */
+.section{
+padding:70px 20px;
+max-width:800px;
+margin:auto;
+text-align:center;
+}
+
+/* BUTTON */
+button{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:10px;
+background:#ffb300;
+font-weight:bold;
+}
+
+/* INPUT */
+input{
+padding:10px;
+border-radius:8px;
+width:80%;
+}
+
+/* EFFECT */
+.flash{
+animation:flash .3s;
+}
+@keyframes flash{
+0%{background:white}
+100%{background:transparent}
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<button onclick="show('home')">Home</button>
+<button onclick="show('quiz')">Quiz</button>
+<button onclick="show('tebak')">Tebak</button>
+<button onclick="show('puzzle')">Puzzle</button>
+</div>
+
+<div class="score">Score: <span id="score">0</span></div>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="section">
+
+<h1>K-CHARMS</h1>
+
+<h3>Makna Jenang Kudus</h3>
+<p>Jenang Kudus melambangkan kehidupan yang manis, penuh harapan, dan keberkahan. Dari rasa dan prosesnya, kita belajar kesabaran dan keteguhan hati dalam menghadapi hidup.</p>
+
+<p>Teksturnya yang lembut mencerminkan sikap rendah hati, empati, dan keharmonisan dalam bersosial.</p>
+
+<p>Proses pembuatannya yang lama mengajarkan bahwa kesuksesan tidak instan.</p>
+
+<p>Jenang hadir sebagai simbol doa dan budaya Kudus.</p>
+
+<p>Generasi muda perlu melestarikannya.</p>
+
+<br>
+
+<h3>Makna Handmade Jenangku 🧵</h3>
+<p>Jenang handmade dibuat dengan ketelatenan dan kesabaran.</p>
+<p>Prosesnya mencerminkan kejujuran dan dedikasi.</p>
+<p>Setiap karya punya sentuhan pribadi.</p>
+<p>Hasil terbaik lahir dari proses yang sungguh-sungguh.</p>
+
+</div>
+
+<!-- ================= QUIZ ================= -->
+<div id="quiz" class="section" style="display:none">
+<h2>QUIZ 10 SOAL</h2>
+<div id="qbox"></div>
+</div>
+
+<!-- ================= TEBAK ================= -->
+<div id="tebak" class="section" style="display:none">
+<h2>TEBAK 10 SOAL</h2>
+<div id="tbox"></div>
+</div>
+
+<!-- ================= PUZZLE ================= -->
+<div id="puzzle" class="section" style="display:none">
+<h2>PUZZLE 10 SOAL</h2>
+<div id="pbox"></div>
+</div>
+
+<!-- MUSIC + SOUND -->
+<audio id="bgm" loop><source src="musik.mp3"></audio>
+<audio id="ok"><source src="ok.mp3"></audio>
+<audio id="no"><source src="no.mp3"></audio>
+<audio id="win"><source src="win.mp3"></audio>
+
+<script>
+
+let score=0;
+let i=0;
+
+/* SCORE */
+function add(){
+score+=10;
+document.getElementById("score").innerText=score;
+sound("ok");
+flash();
+}
+
+/* SOUND */
+function sound(id){
+let s=document.getElementById(id);
+if(s){s.currentTime=0;s.play();}
+}
+
+/* FLASH */
+function flash(){
+document.body.classList.add("flash");
+setTimeout(()=>document.body.classList.remove("flash"),300);
+}
+
+/* MUSIC */
+let bgm=document.getElementById("bgm");
+document.addEventListener("click",()=>bgm.play(),{once:true});
+
+/* NAV */
+function show(id){
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+
+if(id=="quiz")loadQuiz();
+if(id=="tebak")loadTebak();
+if(id=="puzzle")loadPuzzle();
+}
+
+/* ================= QUIZ 10 ================= */
+let q=[
+"Jenang berasal dari?",
+"Rasa jenang?",
+"Tekstur jenang?",
+"Makna jenang?",
+"Jenang dari kota?",
+"Jenang simbol?",
+"Proses jenang?",
+"Budaya jenang?",
+"Tujuan jenang?",
+"Nilai jenang?"
+];
+
+let qa=[
+"Kudus","manis","lembut","kehidupan","Kudus","tradisi","lama","budaya","doa","kearifan"
+];
+
+function loadQuiz(){
+i=0;
+nextQ();
+}
+
+function nextQ(){
+document.getElementById("qbox").innerHTML=`
+<p>${q[i]}</p>
+<input id="a">
+<button onclick="cekQ()">OK</button>`;
+}
+
+function cekQ(){
+if(a.value==qa[i])add();else sound("no");
+i++;
+if(i<10)nextQ();
+}
+
+/* ================= TEBAK ================= */
+let t=["jenang","kudus","manis","lembut","budaya","tradisi","sabar","berkah","halus","adat"];
+
+function loadTebak(){
+i=0;
+nextT();
+}
+
+function nextT(){
+document.getElementById("tbox").innerHTML=`
+<p>${t[i]}</p>
+<input id="b">
+<button onclick="cekT()">OK</button>`;
+}
+
+function cekT(){
+if(b.value==t[i])add();else sound("no");
+i++;
+if(i<10)nextT();
+}
+
+/* ================= PUZZLE ================= */
+let p=["NAJENG","DUSUK","MANIS","LEMBUT","ADAT","BUDAYA","SABAR","BERKAH","HALUS","TRADISI"];
+
+function loadPuzzle(){
+i=0;
+nextP();
+}
+
+function nextP(){
+document.getElementById("pbox").innerHTML=`
+<p>${p[i]}</p>
+<input id="c">
+<button onclick="cekP()">OK</button>`;
+}
+
+function cekP(){
+let ans=c.value.toLowerCase();
+if(ans=="jenang")add();else sound("no");
+i++;
+if(i<10)nextP();
+}
+
+</script>
+
+</body>
+</html>
